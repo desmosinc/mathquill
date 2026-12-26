@@ -335,6 +335,16 @@ suite('Public API', function () {
       );
     });
 
+    test('mathspeak distinguishes negative and minus after numeric updates', function () {
+      mq.latex('2');
+      mq.latex('-2');
+      assert.equal(mq.mathspeak().trim(), 'negative 2');
+
+      mq.latex('x2');
+      mq.latex('x-2');
+      assert.equal(mq.mathspeak().trim(), '"x" minus 2');
+    });
+
     test('.mathspeak()', function () {
       function assertMathSpeakEqual(a, b) {
         assert.equal(normalize(a), normalize(b));

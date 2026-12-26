@@ -435,7 +435,7 @@ class Controller_latex extends Controller_keystroke {
 
     // add a minus sign
     if (!oldMinusSign && newMinusSign) {
-      var newMinusNode = new PlusMinus('-');
+      var newMinusNode = new MinusNode();
       var minusSpan = document.createElement('span');
       minusSpan.textContent = '−';
       newMinusNode.setDOM(minusSpan);
